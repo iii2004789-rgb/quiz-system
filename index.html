@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>線上刷題系統｜Google 協作平台適用</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Cpath d='M18 18h28v28H18z' fill='white'/%3E%3Cpath d='M24 24h16v4H24zm0 8h16v4H24zm0 8h10v4H24z' fill='%236366f1'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg-page: #f4f6fa;
@@ -8289,6 +8287,9 @@
       const subjectQids = new Set(getSubjectQuestions(state.activeSubjectId).map(q => q.id));
       subjectQids.forEach(qid => {
         delete state.answers[qid];
+        delete state.bookmarks[qid];
+        delete state.reviewRecords[qid];
+        delete state.reviewRetryAnswers[qid];
       });
       state.currentIndex = 0;
       persist();
